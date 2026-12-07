@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEN Games · Grandma's Bay</title>
+<meta name="description" content="DEN Games makes cozy mobile games. Grandma's Bay: a seaside match-3 puzzle where you restore Grandma's old hotel, room by room.">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="Grandma's Bay · by DEN Games">
+<meta property="og:description" content="Match-3 puzzles by the sea. Restore Grandma's old hotel, room by room.">
+<meta property="og:image" content="img/hero.jpg">
+<style>
+  :root{
+    --cream:#fff8ee; --sand:#f6e7d2; --ink:#3a2a20; --soft:#7a6555;
+    --terra:#c2562b; --terra-d:#9c3f1c; --sea:#127c86; --sea-l:#dff3f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--cream);line-height:1.6}
+  h1,h2,h3,.brand{font-family:Georgia,"Times New Roman",serif}
+  a{color:var(--sea)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:5;background:rgba(255,248,238,.92);
+         backdrop-filter:blur(8px);border-bottom:1px solid #efdcc4}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-size:22px;font-weight:700;letter-spacing:.5px;color:var(--terra-d);text-decoration:none}
+  .brand span{color:var(--sea)}
+  nav a{margin-left:22px;text-decoration:none;color:var(--soft);font-weight:600;font-size:15px}
+  nav a:hover{color:var(--terra)}
+
+  /* hero */
+  .hero{background:#2b4a55;line-height:0}
+  .hero img.banner{display:block;width:100%;max-width:1400px;height:auto;margin:0 auto}
+  .intro{background:linear-gradient(180deg,#fff3e2,var(--cream));border-bottom:1px solid #f0dfca}
+  .intro-row{display:flex;align-items:center;gap:22px;padding-top:28px;padding-bottom:28px;flex-wrap:wrap}
+  .intro img.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(120,60,20,.25)}
+  .intro-text{flex:1 1 300px}
+  .intro h1{font-size:clamp(30px,5vw,46px);line-height:1.1;color:var(--terra-d)}
+  .intro p.tag{font-size:clamp(16px,2.2vw,19px);color:var(--soft);margin-top:6px}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:14px;
+         background:#111;color:#fff;font-weight:600;text-decoration:none}
+  .badge svg{width:22px;height:22px}
+  .badge small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:.4px}
+
+  /* sections */
+  section{padding:72px 0}
+  .kicker{color:var(--terra);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px}
+  h2{font-size:clamp(28px,4vw,38px);margin:6px 0 14px;color:var(--terra-d)}
+  .lead{color:var(--soft);font-size:18px;max-width:700px}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:36px}
+  .card{background:#fff;border-radius:20px;padding:26px;border:1px solid #f0dfca;
+        box-shadow:0 6px 22px rgba(120,70,30,.07)}
+  .card .ico{font-size:30px;line-height:1}
+  .card h3{font-size:20px;margin:12px 0 6px;color:var(--ink)}
+  .card p{color:var(--soft);font-size:15.5px}
+
+  /* screenshots */
+  .shots-bg{background:linear-gradient(180deg,var(--sand),var(--sea-l))}
+  .shots{display:flex;gap:18px;overflow-x:auto;padding:30px 4px 22px;scroll-snap-type:x mandatory;
+         -webkit-overflow-scrolling:touch}
+  .shots img{height:440px;width:auto;border-radius:22px;scroll-snap-align:start;flex:0 0 auto;
+             box-shadow:0 10px 30px rgba(40,60,70,.18);background:#eee}
+  .hint{color:var(--soft);font-size:14px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .contact{background:#fff;border-radius:20px;padding:28px;border:1px solid #f0dfca}
+  .contact p{margin:6px 0;color:var(--soft)}
+  .contact a{font-weight:600}
+
+  footer{background:#2c211a;color:#d9c8b6;padding:34px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:#f4d9b8;text-decoration:none;margin-left:18px}
+  footer a:first-child{margin-left:0}
+
+  @media (max-width:760px){
+    nav a{margin-left:14px;font-size:14px}
+    nav a.hide-m{display:none}
+    .intro img.icon{width:72px;height:72px;border-radius:16px}
+    .about{grid-template-columns:1fr}
+    .shots img{height:380px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">DEN <span>Games</span></a>
+    <nav>
+      <a href="#game">Game</a>
+      <a class="hide-m" href="#screens">Screenshots</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="banner" src="img/hero.jpg" alt="Grandma's Bay: Grandma waving in front of her seaside hotel at sunset" width="1024" height="500">
+</div>
+<div class="intro">
+  <div class="wrap intro-row">
+    <img class="icon" src="img/icon.png" alt="Grandma's Bay app icon" width="96" height="96">
+    <div class="intro-text">
+      <h1>Grandma's Bay</h1>
+      <p class="tag">Match-3 puzzles by the sea. Restore Grandma's old hotel, room by room.</p>
+    </div>
+    <span class="badge" aria-label="Coming soon to Google Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.3 12l-9.7 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.9 2.2c1.1.6 1.1 1.6 0 2.2l-3.9 2.2z"/><path fill="#EA4335" d="M16.6 15.3 13.3 12l-9.7 9.7c.4.2.9.2 1.4-.1l11.6-6.3z"/><path fill="#4285F4" d="M16.6 8.7 5 2.4c-.5-.3-1-.3-1.4-.1L13.3 12l3.3-3.3z"/></svg>
+      <span><small>COMING SOON TO</small>Google Play</span>
+    </span>
+  </div>
+</div>
+
+<section id="game">
+  <div class="wrap">
+    <div class="kicker">The game</div>
+    <h2>A cozy seaside puzzle adventure</h2>
+    <p class="lead">A letter arrives on a rainy morning: Grandma's beloved hotel by the bay needs help.
+      Match shells, starfish and pearls, set off big combos, and earn stars to bring every room back to life.</p>
+
+    <div class="features">
+      <div class="card"><div class="ico">💥</div><h3>Match &amp; blast</h3>
+        <p>Swap pieces to make matches. Create bombs, rockets and rainbow pearls for spectacular combos.</p></div>
+      <div class="card"><div class="ico">🏨</div><h3>Restore the hotel</h3>
+        <p>Spend stars to renovate 10 rooms, from the dusty lobby to the sunny terrace and the garden pool.</p></div>
+      <div class="card"><div class="ico">👵</div><h3>A warm family story</h3>
+        <p>Meet Grandma, Pepper the cat and the guests who make the bay feel like home.</p></div>
+      <div class="card"><div class="ico">🌊</div><h3>100 seaside levels</h3>
+        <p>New surprises to learn as you go, plus relaxing mini-games along the coast.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="shots-bg">
+  <div class="wrap">
+    <div class="kicker">Screenshots</div>
+    <h2>Take a look</h2>
+    <div class="shots">
+      <img src="img/shot1.jpg" alt="Match and blast gameplay" loading="lazy" width="248" height="440">
+      <img src="img/shot2.jpg" alt="Restore Grandma's hotel, before and after" loading="lazy" width="248" height="440">
+      <img src="img/shot3.jpg" alt="Grandma's Encore finale" loading="lazy" width="248" height="440">
+      <img src="img/shot4.jpg" alt="A warm family story" loading="lazy" width="248" height="440">
+      <img src="img/shot5.jpg" alt="10 rooms to renovate" loading="lazy" width="248" height="440">
+      <img src="img/shot6.jpg" alt="New surprises to learn" loading="lazy" width="248" height="440">
+      <img src="img/shot7.jpg" alt="100 seaside levels" loading="lazy" width="248" height="440">
+      <img src="img/shot8.jpg" alt="Up for a challenge" loading="lazy" width="248" height="440">
+    </div>
+    <p class="hint">Swipe to see more →</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap about">
+    <div>
+      <div class="kicker">About us</div>
+      <h2>DEN Games</h2>
+      <p class="lead">We're a small independent studio making cozy, relaxing mobile games you can enjoy
+        in a few minutes a day. Grandma's Bay is our first game, and more chapters are on the way.</p>
+    </div>
+    <div class="contact">
+      <h3>Get in touch</h3>
+      <p>Questions, ideas or found a bug? We read every message.</p>
+      <p>✉️ <a href="mailto:chilaiadima@gmail.com">chilaiadima@gmail.com</a></p>
+      <p>🔒 <a href="https://docs.google.com/document/d/e/2PACX-1vQBAG5HnfY7k0m73gyGHu7yRT6fZk-FcInUoQJFLsA_09ZUqxvI6hMKzCh6aHo8c0Tk9LJtDDYS7dJ6/pub" target="_blank" rel="noopener">Privacy policy</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 DEN Games</span>
+    <span>
+      <a href="https://docs.google.com/document/d/e/2PACX-1vQBAG5HnfY7k0m73gyGHu7yRT6fZk-FcInUoQJFLsA_09ZUqxvI6hMKzCh6aHo8c0Tk9LJtDDYS7dJ6/pub" target="_blank" rel="noopener">Privacy</a>
+      <a href="mailto:chilaiadima@gmail.com">Contact</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
